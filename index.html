@@ -1,91 +1,694 @@
 <!doctype html>
-<html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio || ael</title>
+  <title>Portfolio | AEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="/src/style.css" rel="stylesheet">
 </head>
-<body class="w-[100%] h-auto">
-  <div class="w-[100%] h-[100vh] bg-red-200  p-5 sm:p-10 md:p-[100px] overflow-scroll snap-y snap-mandatory">
-    <div class="w-[100%] h-auto bg-amber-300 rounded-3xl flex flex-col gap-5 overflow-hidden shadow-2xl drop-shadow-2xl">
-      <section class="w-[100%] h-auto bg-white flex flex-col py-5 xl:py-0">
-        <!-- ===NAVBAR=== -->
-        <div class="navbar bg-base-100 shadow-sm">
-          <div class="navbar-start">
-            <div class="dropdown">
-              <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-              </div>
-              <ul
-                tabindex="0"
-                class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                <li><a>Item 1</a></li>
-                <li>
-                  <a>Parent</a>
-                  <ul class="p-2">
-                    <li><a>Submenu 1</a></li>
-                    <li><a>Submenu 2</a></li>
-                  </ul>
-                </li>
-                <li><a>Item 3</a></li>
-              </ul>
-            </div>
-            <a class="btn btn-ghost text-xl font-bold">Port.</a>
-          </div>
-          <div class="navbar-center hidden lg:flex">
-            <ul class="menu menu-horizontal px-1">
-              <li><a>Skill</a></li>
-              <li>
-                <details>
-                  <summary>Parent</summary>
-                  <ul class="p-2">
-                    <li><a>Submenu 1</a></li>
-                    <li><a>Submenu 2</a></li>
-                  </ul>
-                </details>
-              </li>
-              <li><a>Item 3</a></li>
-            </ul>
-          </div>
-          <div class="navbar-end">
-            <a class="btn btn-ghost text-xl font-bold">AEL</a>
-          </div>
-        </div>
-        <!-- ===HERO=== -->
-        <div class="flex flex-col-reverse xl:flex-row items-center">
-          <!-- ===TEXT=== -->
-          <div class="w-[100%] xl:w-[50%] h-[50%] xl:h-[100%] justify-center flex flex-col gap-3 px-10">
-            <h1 class="font-black text-3xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Welcome to My Portofolio.</h1>
-            <p class="text-2xl text-justify">Hai, aku Ael 👋 seorang programmer yang fokus di web development, tapi juga suka banget eksplor teknologi baru. Buatku, ngoding itu bukan cuma kerjaan, tapi cara seru buat bikin ide jadi kenyataan. Aku percaya setiap baris kode bisa jadi sesuatu yang impactful</p>
-            <div>
-              <button class="btn btn-soft btn-primary rounded-2xl">get in Touch.</button>
-            </div>
-          </div>
-          <!-- ===IMG=== -->
-          <div class="w-[100%] xl:w-[50%] h-[50%] xl:h-[100%] flex flex-col items-center justify-center">
-            <figure>
-              <img src="src/3dModelHero.png"  class="float-slow">
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section class="w-[100%] h-[80vh] bg-white flex flex-row gap-3">
-        <div class=" w-[40%] h-[100%] flex flex-col items-center justify-center" style="background-image: url(src/farrellbw.png);">
-          <img src="src/farrell.png"  class="float-slow w-[80%] rounded-3xl">
-        </div>
-        <div class="bg-white w-[60%] h-[100%] flex flex-col gap-3 px-5 py-10">
-          <h1 class="font-black text-3xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">About me.</h1>
-          <p class="text-2xl text-justify"> Lorem ipsum dolor, sit amet consectetur adipisicing elit. In laudantium sit aut cum, laboriosam autem veritatis sunt odio veniam magnam quibusdam quam adipisci earum maiores dignissimos labore laborum officia nulla sapiente quas consequuntur expedita? Quaerat, ducimus. Qui blanditiis hic excepturi!</p>
-        </div>
-      </section>
-      <section class="w-[100%] h-[100vh] bg-green-300">
-        <h1>Skill</h1>
-      </section>
-      <section class="w-[100%] h-[100vh] bg-gray-300">
-        <h1>Other</h1>
-      </section>
+<body class="w-full min-h-screen antialiased text-slate-800 bg-[#090e1a] overflow-hidden">
+  <!-- Parallax Background Stage -->
+  <div id="parallax-stage" aria-hidden="true" class="parallax-stage fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div
+      data-parallax-speed="0.12"
+      class="parallax-layer parallax-grid absolute -inset-x-0 -top-[20vh] h-[220vh] opacity-85">
+    </div>
+
+    <div data-parallax-speed="0.18" class="parallax-layer absolute inset-x-0 top-0 h-[240vh]">
+      <div class="absolute -top-20 -left-24 w-[420px] h-[420px] rounded-full bg-blue-600/22 blur-[110px]"></div>
+      <div class="absolute top-[22vh] -right-24 w-[380px] h-[380px] rounded-full bg-sky-500/18 blur-[110px]"></div>
+      <div class="absolute top-[75vh] -left-20 w-[440px] h-[440px] rounded-full bg-indigo-600/20 blur-[120px]"></div>
+      <div class="absolute top-[118vh] -right-16 w-[400px] h-[400px] rounded-full bg-blue-500/18 blur-[115px]"></div>
+      <div class="absolute top-[168vh] left-[8%] w-[360px] h-[360px] rounded-full bg-cyan-500/15 blur-[110px]"></div>
+    </div>
+
+    <div data-parallax-speed="0.30" class="parallax-layer absolute inset-x-0 top-0 h-[260vh]">
+      <svg class="absolute top-[6vh] left-[1.5%] w-40 h-40 text-blue-400/25" viewBox="0 0 160 160" fill="none">
+        <circle cx="80" cy="80" r="70" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" />
+        <circle cx="80" cy="80" r="46" stroke="currentColor" stroke-width="1" />
+        <circle cx="80" cy="10" r="4" fill="#38bdf8" fill-opacity="0.7" />
+      </svg>
+
+      <svg class="absolute top-[14vh] right-[1.5%] w-36 h-36 text-sky-300/22" viewBox="0 0 140 140" fill="none">
+        <rect x="35" y="35" width="70" height="70" rx="14" transform="rotate(45 70 70)" stroke="currentColor" stroke-width="1.2" />
+        <rect x="49" y="49" width="42" height="42" rx="8" transform="rotate(45 70 70)" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+      </svg>
+
+      <div class="absolute top-[68vh] left-[2%] flex flex-col items-center gap-3 text-blue-300/25">
+        <span class="w-px h-20 bg-linear-to-b from-transparent via-blue-400/40 to-transparent"></span>
+        <span class="font-mono text-sm font-bold tracking-widest border border-blue-400/25 bg-blue-950/30 px-2.5 py-1 rounded-lg backdrop-blur-xs">&lt;/&gt;</span>
+        <span class="w-px h-24 bg-linear-to-b from-blue-400/35 via-sky-400/20 to-transparent"></span>
+      </div>
+
+      <svg class="absolute top-[82vh] right-[1.5%] w-44 h-44 text-blue-300/20" viewBox="0 0 160 160" fill="none">
+        <polygon points="80,14 138,47 138,113 80,146 22,113 22,47" stroke="currentColor" stroke-width="1.2" />
+        <polygon points="80,34 120,57 120,103 80,126 40,103 40,57" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" />
+      </svg>
+
+      <svg class="absolute top-[138vh] left-[1.5%] w-36 h-36 text-sky-300/20" viewBox="0 0 140 140" fill="none">
+        <rect x="20" y="20" width="100" height="100" rx="22" stroke="currentColor" stroke-width="1.2" transform="rotate(-12 70 70)" />
+        <circle cx="70" cy="70" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
+      </svg>
+
+      <svg class="absolute top-[156vh] right-[1.5%] w-40 h-40 text-blue-400/25" viewBox="0 0 160 160" fill="none">
+        <circle cx="80" cy="80" r="64" stroke="currentColor" stroke-width="1" stroke-dasharray="10 8" />
+        <circle cx="34" cy="36" r="4" fill="#60a5fa" fill-opacity="0.75" />
+      </svg>
+    </div>
+
+    <div data-parallax-speed="0.46" class="parallax-layer absolute inset-x-0 top-0 h-[300vh]">
+      <span class="absolute top-[12vh] left-[4%] w-2 h-2 rounded-full bg-sky-300/60 shadow-[0_0_12px_rgba(56,189,248,0.8)]"></span>
+      <span class="absolute top-[28vh] right-[3.5%] w-2.5 h-2.5 rounded-full bg-blue-400/55 shadow-[0_0_14px_rgba(96,165,250,0.75)]"></span>
+      <span class="absolute top-[48vh] left-[2.5%] w-1.5 h-1.5 rounded-full bg-white/45"></span>
+      <span class="absolute top-[64vh] right-[4%] w-2 h-2 rounded-full bg-sky-300/55 shadow-[0_0_12px_rgba(56,189,248,0.7)]"></span>
+      <span class="absolute top-[95vh] left-[3.5%] w-2.5 h-2.5 rounded-full bg-blue-300/50 shadow-[0_0_14px_rgba(147,197,253,0.7)]"></span>
+      <span class="absolute top-[122vh] right-[2.5%] w-1.5 h-1.5 rounded-full bg-white/45"></span>
+      <span class="absolute top-[148vh] left-[4%] w-2 h-2 rounded-full bg-sky-400/55 shadow-[0_0_12px_rgba(56,189,248,0.7)]"></span>
+      <span class="absolute top-[178vh] right-[3.5%] w-2.5 h-2.5 rounded-full bg-blue-400/55 shadow-[0_0_14px_rgba(96,165,250,0.75)]"></span>
     </div>
   </div>
+
+  <!-- Framed Scroll Container -->
+  <div id="scroll-container" class="portfolio-canvas relative z-10 w-full h-screen p-3 sm:p-5 md:p-8 xl:p-10 overflow-y-auto">
+    <div class="max-w-[1480px] mx-auto w-full h-auto bg-slate-100 rounded-3xl overflow-clip shadow-[0_25px_70px_-15px_rgba(2,6,23,0.75)] ring-1 ring-white/20">
+
+      <!-- Sticky Navbar -->
+      <header id="site-navbar" class="navbar site-navbar sticky top-0 z-30 bg-white/95 backdrop-blur-xl px-4 sm:px-8">
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" aria-label="Open navigation menu" class="btn btn-ghost btn-sm lg:hidden text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10m-10 6h16" />
+              </svg>
+            </div>
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content bg-white border border-slate-200 rounded-2xl z-40 mt-3 w-48 p-2 shadow-xl text-slate-700 font-medium">
+              <li><a href="#home" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">Home</a></li>
+              <li><a href="#about" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">About</a></li>
+              <li><a href="#skills" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">Skills</a></li>
+              <li><a href="#projects" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">Projects</a></li>
+              <li><a href="#experience" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">Experience</a></li>
+              <li><a href="#contact" class="rounded-xl hover:bg-blue-50 hover:text-blue-700">Contact</a></li>
+            </ul>
+          </div>
+          <a href="#home" class="btn btn-ghost text-xl font-extrabold tracking-tight text-slate-900 hover:bg-slate-100 px-2">
+            Port
+          </a>
+        </div>
+
+        <nav class="navbar-center hidden lg:flex" aria-label="Main navigation">
+          <ul class="menu menu-horizontal px-1 gap-1 text-sm font-semibold text-slate-600">
+            <li><a href="#about" class="rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-colors">About</a></li>
+            <li><a href="#skills" class="rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-colors">Skills</a></li>
+            <li><a href="#projects" class="rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-colors">Projects</a></li>
+            <li><a href="#experience" class="rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-colors">Experience</a></li>
+            <li><a href="#contact" class="rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-colors">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="navbar-end">
+          <a href="#contact" class="btn btn-ghost text-lg font-extrabold tracking-wider text-slate-900 hover:bg-blue-50 hover:text-blue-700 px-3">
+            AEL
+          </a>
+        </div>
+      </header>
+
+      <div class="flex flex-col gap-5">
+        <!-- Section 1: Hero -->
+        <section id="home" class="w-full bg-white scroll-mt-20">
+          <div class="flex flex-col-reverse xl:flex-row items-center gap-10 px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+            <div class="w-full xl:w-[54%] flex flex-col justify-center gap-6">
+              <h1 class="font-black text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight heading-gradient">
+                Welcome to My Portfolio
+              </h1>
+
+              <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed">
+                Hi, I am Ael, a web developer focused on building clean, scalable applications while exploring new technologies. I enjoy turning ideas into practical digital products that create real impact.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="#contact" class="btn bg-blue-700 hover:bg-blue-800 text-white border-none rounded-2xl px-7 shadow-md shadow-blue-700/20 font-semibold">
+                  Get in Touch
+                </a>
+                <a href="#projects" class="btn btn-outline border-slate-300 text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 rounded-2xl px-6 font-semibold">
+                  View Projects
+                </a>
+              </div>
+            </div>
+
+            <div id="hero-visual" class="hero-tilt-stage w-full xl:w-[46%] flex items-center justify-center relative py-8 sm:py-10">
+              <!-- Ambient Glow & Subtle Rotating Orbit -->
+              <div class="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-linear-to-tr from-blue-600/20 via-sky-400/15 to-transparent blur-3xl z-0"></div>
+              <svg aria-hidden="true" class="orbit-slow pointer-events-none absolute w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] text-blue-600/15 z-0" viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="172" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 10" />
+                <circle cx="200" cy="28" r="5" fill="#2563eb" fill-opacity="0.6" />
+                <circle cx="372" cy="200" r="4" fill="#0ea5e9" fill-opacity="0.55" />
+              </svg>
+
+              <!-- 3D Tiltable Floating Composition -->
+              <div id="hero-tilt-card" class="hero-tilt-card relative z-10 w-full max-w-md px-2 sm:px-4">
+                <!-- Centerpiece Floating Code Window -->
+                <div class="float-slow rounded-2xl bg-slate-950 border border-slate-700/70 shadow-[0_28px_60px_-15px_rgba(15,23,42,0.45)] overflow-hidden">
+                  <!-- Window Header -->
+                  <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                    </div>
+                    <span class="font-mono text-[11px] font-medium text-slate-400">ael profile ts</span>
+                    <span class="w-8"></span>
+                  </div>
+
+                  <!-- Code Content -->
+                  <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-6 text-slate-300 select-none">
+                    <div>
+                      <span class="text-sky-400">const</span>
+                      <span class="text-white font-semibold"> developer</span>
+                      <span class="text-slate-400"> = {</span>
+                    </div>
+                    <div class="pl-4">
+                      <span class="text-blue-300">name</span><span class="text-slate-500">:</span>
+                      <span class="text-emerald-300"> "Ael"</span><span class="text-slate-500">,</span>
+                    </div>
+                    <div class="pl-4">
+                      <span class="text-blue-300">role</span><span class="text-slate-500">:</span>
+                      <span class="text-emerald-300"> "Full Stack Developer"</span><span class="text-slate-500">,</span>
+                    </div>
+                    <div class="pl-4">
+                      <span class="text-blue-300">stack</span><span class="text-slate-500">: [</span>
+                      <span class="text-sky-300">"Laravel"</span><span class="text-slate-500">, </span>
+                      <span class="text-sky-300">"React"</span><span class="text-slate-500">, </span>
+                      <span class="text-sky-300">"Node"</span>
+                      <span class="text-slate-500">],</span>
+                    </div>
+                    <div class="pl-4">
+                      <span class="text-blue-300">focus</span><span class="text-slate-500">:</span>
+                      <span class="text-emerald-300"> "Scalable Web Apps"</span><span class="text-slate-500">,</span>
+                    </div>
+                    <div class="pl-4">
+                      <span class="text-blue-300">openToWork</span><span class="text-slate-500">:</span>
+                      <span class="text-blue-400 font-semibold"> true</span>
+                    </div>
+                    <div class="flex items-center">
+                      <span class="text-slate-400">}</span>
+                      <span class="code-cursor inline-block w-2 h-4 bg-sky-400 ml-1.5 rounded-[1px]"></span>
+                    </div>
+                  </div>
+
+                  <!-- Subtle Terminal Status Bar -->
+                  <div class="flex items-center justify-between px-4 py-2 bg-slate-900/80 border-t border-slate-800/90 text-[11px] font-mono text-slate-400">
+                    <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      Ready
+                    </span>
+                    <span>TypeScript</span>
+                  </div>
+                </div>
+
+                <!-- Floating Satellite Badge: Top Right -->
+                <div class="float-delayed hidden sm:flex items-center gap-2.5 absolute -top-5 -right-3 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl shadow-slate-900/10 rounded-2xl px-3.5 py-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                  <div class="leading-tight">
+                    <p class="text-xs font-extrabold text-slate-900">Full Stack</p>
+                    <p class="text-[10px] font-medium text-slate-500">Web Architecture</p>
+                  </div>
+                </div>
+
+                <!-- Floating Satellite Badge: Bottom Left -->
+                <div class="float-reverse hidden sm:flex items-center gap-2.5 absolute -bottom-5 -left-3 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl shadow-slate-900/10 rounded-2xl px-3.5 py-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-sky-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div class="leading-tight">
+                    <p class="text-xs font-extrabold text-slate-900">Laravel &amp; React</p>
+                    <p class="text-[10px] font-medium text-slate-500">Modern Stack</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: About Me -->
+        <section id="about" class="w-full bg-white flex flex-col lg:flex-row overflow-hidden scroll-mt-20">
+          <div class="relative w-full lg:w-[40%] min-h-[340px] lg:min-h-[480px] flex items-center justify-center p-10 bg-cover bg-center overflow-hidden" style="background-image: url('src/farrellbw.png');">
+            <div class="absolute inset-0 bg-linear-to-br from-slate-950/75 via-slate-900/65 to-blue-950/70 backdrop-blur-[1.5px]"></div>
+            <img
+              src="src/farrell.png"
+              alt="Portrait of Ael"
+              class="relative z-10 float-slow w-56 sm:w-64 lg:w-72 rounded-3xl shadow-2xl ring-4 ring-white/85 object-cover">
+          </div>
+
+          <div class="bg-white w-full lg:w-[60%] flex flex-col justify-center gap-8 px-6 sm:px-10 lg:px-14 py-12 lg:py-14">
+            <div class="flex flex-col gap-3">
+              <h2 class="font-black text-3xl sm:text-4xl heading-gradient">About Me</h2>
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                I am a full stack web developer passionate about crafting responsive interfaces and dependable backend systems. I enjoy bridging thoughtful design with structured code across modern JavaScript and PHP ecosystems.
+              </p>
+            </div>
+
+            <div class="h-px bg-slate-200/80 w-full"></div>
+
+            <div class="flex flex-col gap-3">
+              <h2 class="font-black text-3xl sm:text-4xl heading-gradient">Focus &amp; Vision</h2>
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                I believe great software balances usability, performance, and maintainability. Currently, I focus on modern web architecture, payment and system integrations, and building real products that solve everyday problems.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Skills -->
+        <section id="skills" class="w-full bg-white px-6 sm:px-10 lg:px-14 py-14 flex flex-col gap-9 scroll-mt-20">
+          <h2 class="font-black text-3xl sm:text-4xl heading-gradient text-center">Skills</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Front End -->
+            <div class="pro-card bg-slate-50/80 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg rounded-2xl p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="font-black text-lg heading-gradient">Front End</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">HTML5 &amp; CSS3</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Tailwind CSS</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">DaisyUI</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">JavaScript</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">React</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Blade &amp; Inertia</span>
+              </div>
+            </div>
+
+            <!-- Back End -->
+            <div class="pro-card bg-slate-50/80 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg rounded-2xl p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                  </svg>
+                </div>
+                <h3 class="font-black text-lg heading-gradient">Back End</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">PHP &amp; Laravel</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Node.js</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">REST API</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Auth &amp; RBAC</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Midtrans QRIS</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Webhooks</span>
+              </div>
+            </div>
+
+            <!-- Database -->
+            <div class="pro-card bg-slate-50/80 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg rounded-2xl p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                  </svg>
+                </div>
+                <h3 class="font-black text-lg heading-gradient">Database</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">MySQL</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">PostgreSQL</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Eloquent ORM</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Schema Design</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Local Storage</span>
+              </div>
+            </div>
+
+            <!-- Other -->
+            <div class="pro-card bg-slate-50/80 border border-slate-200/90 hover:border-blue-300 hover:shadow-lg rounded-2xl p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <h3 class="font-black text-lg heading-gradient">Other</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Git &amp; GitHub</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Python</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Vite</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Vercel</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">Figma</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">DomPDF</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Projects -->
+        <section id="projects" class="w-full bg-white px-6 sm:px-10 lg:px-14 py-14 flex flex-col gap-9 scroll-mt-20">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <h2 class="font-black text-3xl sm:text-4xl heading-gradient">Projects</h2>
+
+            <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+              <button data-filter="all" class="filter-btn btn btn-sm rounded-xl bg-blue-700 text-white border-none hover:bg-blue-800">All</button>
+              <button data-filter="fullstack" class="filter-btn btn btn-sm rounded-xl bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">Full Stack</button>
+              <button data-filter="frontend" class="filter-btn btn btn-sm rounded-xl bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">Front End</button>
+              <button data-filter="laravel" class="filter-btn btn btn-sm rounded-xl bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">Laravel</button>
+              <button data-filter="react" class="filter-btn btn btn-sm rounded-xl bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">React &amp; JS</button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Project 1: LYSÉRIA -->
+            <article data-category="fullstack react" class="project-card group pro-card bg-slate-50/70 border border-slate-200/90 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                <img
+                  src="src/projects/lyseria.jpg"
+                  alt="LYSÉRIA project banner"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              </div>
+
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-lg text-slate-900">LYSÉRIA</h3>
+                  <span class="text-xs font-semibold text-slate-400">2026</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Fashion e commerce platform featuring product catalog, shopping cart, admin panel, shipping calculation, and Midtrans QRIS checkout with Node.js webhooks.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">JavaScript</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Node.js</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Tailwind CSS</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Midtrans</span>
+                </div>
+                <div class="flex items-center gap-4 pt-4 mt-auto border-t border-slate-200/80">
+                  <a href="https://github.com/farrellarrafiidris/Lyseria" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1.5">
+                    GitHub
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: SIM PKL JTIK PNJ -->
+            <article data-category="fullstack laravel" class="project-card group pro-card bg-slate-50/70 border border-slate-200/90 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                <img
+                  src="src/projects/simpkel.jpg"
+                  alt="SIM PKL JTIK PNJ project banner"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              </div>
+
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-lg text-slate-900">SIM PKL JTIK PNJ</h3>
+                  <span class="text-xs font-semibold text-slate-400">2026</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Internship management system digitizing forms F1 to F7, daily logbooks, and supervision workflows with 5 role RBAC and Python Fuzzy Logic grading.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Laravel</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Blade</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Python</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">MySQL</span>
+                </div>
+                <div class="flex items-center gap-4 pt-4 mt-auto border-t border-slate-200/80">
+                  <a href="https://github.com/YounesSidqi/Project_PBL" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1.5">
+                    GitHub
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: MuscleForge -->
+            <article data-category="frontend react" class="project-card group pro-card bg-slate-50/70 border border-slate-200/90 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                <img
+                  src="src/projects/muscleforge.jpg"
+                  alt="MuscleForge project banner"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              </div>
+
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-lg text-slate-900">MuscleForge</h3>
+                  <span class="text-xs font-semibold text-slate-400">2024</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  React workout generator and fitness tracker that builds custom routines by split, target muscles, and fitness goals with local progress tracking.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">React</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">JavaScript</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Tailwind CSS</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Vite</span>
+                </div>
+                <div class="flex items-center gap-4 pt-4 mt-auto border-t border-slate-200/80">
+                  <a href="https://muscle-forge.vercel.app" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1">
+                    Live Demo
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                  <a href="https://github.com/farrellarrafiidris/GymApp" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-600 hover:text-slate-900 ml-auto">
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: Menata Cashier -->
+            <article data-category="fullstack laravel react" class="project-card group pro-card bg-slate-50/70 border border-slate-200/90 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-950/5 rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-48 sm:h-56 w-full overflow-hidden bg-slate-900">
+                <img
+                  src="src/projects/menata.svg"
+                  alt="Menata Cashier project banner"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              </div>
+
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-lg text-slate-900">Menata Cashier</h3>
+                  <span class="text-xs font-semibold text-slate-400">2025</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Cafe point of sale system with admin and cashier roles, order cart, automatic tax calculation, postponed orders, PDF receipts, and revenue recaps.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Laravel</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">Inertia.js</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">React</span>
+                  <span class="badge badge-sm bg-blue-50 text-blue-700 border-blue-200/80 font-medium">MySQL</span>
+                </div>
+                <div class="flex items-center gap-4 pt-4 mt-auto border-t border-slate-200/80">
+                  <a href="https://youtu.be/EXgG3Mqsei0" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1">
+                    Video Demo
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                  <a href="https://github.com/AisyAfr/ujikom" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-600 hover:text-slate-900 ml-auto">
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 5: Experience & Education -->
+        <section id="experience" class="w-full bg-white px-6 sm:px-10 lg:px-14 py-14 flex flex-col gap-9 scroll-mt-20">
+          <h2 class="font-black text-3xl sm:text-4xl heading-gradient text-center">Experience</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+              <h3 class="text-xl font-extrabold text-slate-900">Work</h3>
+
+              <div class="flex flex-col gap-6 border-l-2 border-blue-200 pl-5 ml-1">
+                <div class="relative">
+                  <span class="w-3 h-3 rounded-full bg-blue-700 ring-4 ring-blue-100 absolute -left-[27px] top-1.5"></span>
+                  <span class="text-xs font-bold text-blue-700">1 Year Internship</span>
+                  <h4 class="font-bold text-base text-slate-900 mt-0.5">Full Stack Developer Intern</h4>
+                  <p class="text-xs font-semibold text-slate-500 mt-0.5">PT Daro Data Teknologi | Bogor &amp; Jakarta, Indonesia</p>
+                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Developed and maintained full stack web applications and enterprise systems at an Indonesian software and fintech provider serving major banking clients including Bank Mayapada, Nobu Bank, Shinhan Bank, Bank Mega Syariah, Bank Sumut, and BRK Syariah.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="education" class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+              <h3 class="text-xl font-extrabold text-slate-900">Education</h3>
+
+              <div class="flex flex-col gap-6 border-l-2 border-slate-300 pl-5 ml-1">
+                <div class="relative">
+                  <span class="w-3 h-3 rounded-full bg-blue-700 ring-4 ring-blue-100 absolute -left-[27px] top-1.5"></span>
+                  <span class="text-xs font-bold text-blue-700">Politeknik Negeri Jakarta (PNJ)</span>
+                  <h4 class="font-bold text-base text-slate-900 mt-0.5">Informatics Engineering (TI)</h4>
+                  <p class="text-xs font-semibold text-slate-500 mt-0.5">Department of Information &amp; Computer Technology (TIK)</p>
+                  <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Focused on software engineering, web architecture, database systems, and applied project based learning.
+                  </p>
+                </div>
+
+                <div class="relative">
+                  <span class="w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-200 absolute -left-[27px] top-1.5"></span>
+                  <span class="text-xs font-bold text-slate-500">CCIT FTUI</span>
+                  <h4 class="font-bold text-base text-slate-900 mt-0.5">Full Stack Developer (FSD)</h4>
+                  <p class="text-xs font-semibold text-slate-500 mt-0.5">Faculty of Engineering, Universitas Indonesia</p>
+                  <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Intensive program covering end to end frontend, backend, API integration, and relational database engineering.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Contact -->
+        <section id="contact" class="w-full bg-white px-6 sm:px-10 lg:px-14 py-14 scroll-mt-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <h2 class="font-black text-3xl sm:text-4xl heading-gradient">Get in Touch</h2>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Have a project idea or want to collaborate? Send a message or reach out directly below.
+              </p>
+
+              <div class="flex flex-col gap-3 pt-1">
+                <a href="mailto:ael.dev@example.com" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 transition-colors">
+                  <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-medium">Email</p>
+                    <p class="text-sm font-bold text-slate-900">farrellarrafiidris@gmail.com</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/farrellarrafiidris" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 transition-colors">
+                  <div class="w-10 h-10 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-medium">GitHub</p>
+                    <p class="text-sm font-bold text-slate-900">github.com/farrellarrafiidris</p>
+                  </div>
+                </a>
+
+                <a href="https://linkedin.com/in/ael-placeholder" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 transition-colors">
+                  <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-medium">LinkedIn</p>
+                    <p class="text-sm font-bold text-slate-900">linkedin.com/in/ael-placeholder</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-50/80 border border-slate-200/90 rounded-2xl p-6 sm:p-8">
+              <form id="contact-form" class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Name</span>
+                    <input type="text" name="name" required placeholder="Your name" class="input input-bordered w-full bg-white border-slate-300 focus:border-blue-600 focus:outline-none rounded-xl text-sm" />
+                  </label>
+                  <label class="flex flex-col gap-1.5">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Email</span>
+                    <input type="email" name="email" required placeholder="you@example.com" class="input input-bordered w-full bg-white border-slate-300 focus:border-blue-600 focus:outline-none rounded-xl text-sm" />
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Message</span>
+                  <textarea name="message" rows="4" required placeholder="Tell me about your project or idea" class="textarea textarea-bordered w-full bg-white border-slate-300 focus:border-blue-600 focus:outline-none rounded-xl text-sm"></textarea>
+                </label>
+
+                <div class="flex justify-end pt-1">
+                  <button type="submit" class="btn bg-blue-700 hover:bg-blue-800 text-white border-none rounded-2xl px-8 shadow-md shadow-blue-700/20 font-semibold">
+                    Send Message
+                  </button>
+                </div>
+
+                <div id="form-feedback" class="hidden rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-sm text-blue-800 font-medium"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full bg-slate-900 text-slate-300 px-6 sm:px-10 lg:px-14 py-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="#home" class="text-lg font-extrabold text-white tracking-tight">Port</a>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-400">
+              <a href="#about" class="hover:text-white transition-colors">About</a>
+              <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+              <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+              <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+              <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <p class="text-xs text-slate-500">&copy; 2026 Ael</p>
+          </div>
+        </footer>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive Bug Arena (Easter Egg) -->
+  <div id="bug-arena" aria-hidden="true" class="fixed inset-0 z-40 pointer-events-none overflow-hidden"></div>
+
+  <!-- Minimal Counter Pill (appears only after first bug is shot) -->
+  <div id="bug-counter" class="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full bg-slate-900/90 border border-white/15 backdrop-blur-md px-4 py-2 text-xs font-semibold text-white shadow-xl pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+    <span>Bugs Fixed</span>
+    <span id="bug-counter-value" class="font-extrabold text-sky-300">0</span>
+  </div>
+
+  <!-- Custom Circular Crosshair Cursor -->
+  <div id="cursor-ring" aria-hidden="true" class="cursor-ring">
+    <svg class="cursor-ring-svg" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="13" stroke="#2563eb" stroke-width="1.5" stroke-opacity="0.92" />
+      <line x1="20" y1="2" x2="20" y2="8.5" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="20" y1="31.5" x2="20" y2="38" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="2" y1="20" x2="8.5" y2="20" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="31.5" y1="20" x2="38" y2="20" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div id="cursor-dot" aria-hidden="true" class="cursor-dot"></div>
+
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
